@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title><%= book.title %></title>
+
+<style>
+
+body{
+    font-family:'맑은 고딕';
+    background:#f5f7fb;
+    margin:0;
+    padding:40px;
+}
+
+.container{
+    width:1000px;
+    margin:auto;
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+.book-info{
+    display:flex;
+    gap:40px;
+    align-items:flex-start;
+}
+
+.book-cover img{
+    width:250px;
+    height:350px;
+    object-fit:cover;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.book-detail{
+    flex:1;
+}
+
+h1{
+    margin-top:0;
+    margin-bottom:25px;
+    color:#1f2937;
+}
+
+.info{
+    margin-bottom:15px;
+    font-size:18px;
+}
+
+.label{
+    font-weight:bold;
+    color:#374151;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 30px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    margin-top:20px;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-top:20px;
+    text-decoration:none;
+    color:#666;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="book-info">
+
+        <div class="book-cover">
+
+            <% if(book.image){ %>
+                <img src="<%= book.image %>" alt="<%= book.title %>">
+            <% } else { %>
+                <img src="/images/default-book.jpg" alt="기본 표지">
+            <% } %>
+
+        </div>
+
+        <div class="book-detail">
+
+            <h1><%= book.title %></h1>
+
+            <div class="info">
+                <span class="label">저자 :</span>
+                <%= book.author %>
+            </div>
+
+            <div class="info">
+                <span class="label">출판년도 :</span>
+                <%= book.publishedYear %>
+            </div>
+
+            <div class="info">
+                <span class="label">ISBN :</span>
+                <%= book.isbn %>
+            </div>
+
+            <div class="info">
+                <span class="label">대여 가능 여부 :</span>
+
+                <% if(book.isAvailable){ %>
+                    <span style="color:green;">대여 가능</span>
+                <% } else { %>
+                    <span style="color:red;">대여 중</span>
+                <% } %>
+
+            </div>
+
+            <form action="/user/books/rent/<%= book._id %>" method="POST">
+
+                <% if(book.isAvailable){ %>
+                    <button type="submit">
+                        📚 대여하기
+                    </button>
+                <% } %>
+
+            </form>
+
+            <a href="/user/books" class="back-btn">
+                ← 목록으로 돌아가기
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

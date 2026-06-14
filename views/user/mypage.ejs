@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>내 대여 현황</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'맑은 고딕';
+}
+
+body{
+    background:#f8fafc;
+}
+
+/* 네비게이션 */
+
+.navbar{
+    background:#0f172a;
+    color:white;
+    padding:15px 30px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.nav-right{
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.home-btn{
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    padding:8px 16px;
+    border-radius:6px;
+}
+
+.home-btn:hover{
+    background:#1d4ed8;
+}
+
+/* 메인 */
+
+.container{
+    max-width:1200px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+.page-title{
+    margin-bottom:30px;
+}
+
+.page-title h2{
+    margin-bottom:5px;
+}
+
+.page-title p{
+    color:#64748b;
+}
+
+/* 카드 */
+
+.book-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:25px;
+}
+
+.book-card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+
+    box-shadow:0 4px 10px rgba(0,0,0,.08);
+
+    transition:.3s;
+}
+
+.book-card:hover{
+    transform:translateY(-5px);
+}
+
+.book-cover{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+}
+
+.book-content{
+    padding:15px;
+}
+
+.book-title{
+    font-size:18px;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.book-author{
+    color:#64748b;
+    margin-bottom:10px;
+}
+
+.badge{
+    display:inline-block;
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.badge-rented{
+    background:#fee2e2;
+    color:#b91c1c;
+}
+
+.rent-date{
+    margin-top:10px;
+    color:#64748b;
+    font-size:13px;
+}
+
+/* 빈 목록 */
+
+.empty{
+    background:white;
+    padding:50px;
+    text-align:center;
+    border-radius:15px;
+    color:#64748b;
+}
+.return-date{
+    margin-top:8px;
+    color:#2563eb;
+    font-weight:bold;
+}
+.return-btn{
+    width:100%;
+    background:#ef4444;
+    color:white;
+    border:none;
+    padding:10px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.return-btn:hover{
+    background:#dc2626;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+        📚 책마루 온라인 도서관
+    </div>
+
+   <div class="nav-right">
+
+    <span>
+        <strong><%= username %></strong>님
+    </span>
+
+    <a href="/user/books" class="home-btn">
+        도서 목록
+    </a>
+
+    <a href="/logout" class="logout-btn">
+        로그아웃
+    </a>
+
+</div>
+
+</div>
+
+<div class="container">
+
+    <div class="page-title">
+
+        <h2>내 대여 현황</h2>
+
+        <p>
+            현재 대여 중인 도서 목록입니다.
+        </p>
+
+    </div>
+
+    <% if(myRents.length === 0){ %>
+
+        <div class="empty">
+
+            <h3>📭 대여 중인 도서가 없습니다.</h3>
+
+            <br>
+
+            <a href="/user/books">
+                도서 보러가기
+            </a>
+
+        </div>
+
+    <% } else { %>
+
+        <div class="book-grid">
+
+        <% myRents.forEach(rent => { %>
+
+            <div class="book-card">
+
+                <% if(rent.bookId.image){ %>
+
+                    <img
+                        src="<%= rent.bookId.image %>"
+                        class="book-cover">
+
+                <% } else { %>
+
+                    <img
+                        src="/images/default-book.jpg"
+                        class="book-cover">
+
+                <% } %>
+
+                <div class="book-content">
+
+                    <div class="book-title">
+                        <%= rent.bookId.title %>
+                    </div>
+
+                    <div class="book-author">
+                        <%= rent.bookId.author %>
+                    </div>
+
+                    <span class="badge badge-rented">
+                        대여 중
+                    </span>
+
+<div class="rent-date">
+    대여일 :
+    <%= new Date(rent.rentedAt).toLocaleDateString('ko-KR') %>
+</div>
+
+<div class="return-date">
+    📅 반납 예정일 :
+    <%= new Date(rent.dueDate).toLocaleDateString('ko-KR') %>
+</div>
+
+<form
+    action="/user/books/return/<%= rent.bookId._id %>"
+    method="POST"
+    style="margin-top:15px;">
+
+    <button class="return-btn">
+        반납하기
+    </button>
+
+</form>
+
+                </div>
+
+            </div>
+
+        <% }) %>
+
+        </div>
+
+    <% } %>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고전 도서 온라인 도서관</title>
+    <style>
+        /* 외부 차단 영향을 받지 않는 내부 스타일 정의 */
+        body { font-family: 'Malgun Gothic', sans-serif; background-color: #f8fafc; margin: 0; padding: 0; color: #334155; }
+        
+        /* 상단 네비바 */
+        .navbar { background-color: #0f172a; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .navbar h1 { margin: 0; font-size: 20px; font-weight: bold; }
+        .nav-right { display: flex; align-items: center; gap: 15px; }
+        .mypage-btn { background-color: #2563eb; color: white; text-decoration: none; padding: 8px 16px; border-radius: 6px; font-size: 14px; font-weight: bold; transition: 0.2s; }
+        .mypage-btn:hover { background-color: #1d4ed8; }
+
+        /* 메인 컨테이너 */
+        .container { max-w: 1100px; margin: 40px auto; padding: 0 20px; }
+        .header-section { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px; }
+        .header-section h2 { margin: 0 0 5px 0; font-size: 24px; color: #1e293b; }
+        .header-section p { margin: 0; font-size: 14px; color: #64748b; }
+
+        /* 검색창 디자인 */
+        .search-form { display: flex; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; background: white; }
+        .search-input { border: none; padding: 10px 15px; font-size: 14px; outline: none; width: 220px; }
+        .search-btn { border: none; background-color: #1e293b; color: white; padding: 0 20px; font-size: 14px; cursor: pointer; font-weight: bold; }
+        .search-btn:hover { background-color: #334155; }
+
+        /* 테이블 카드 디자인 */
+        .table-card { background: white; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); overflow: hidden; border: 1px solid #f1f5f9; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+        th { background-color: #f1f5f9; color: #475569; padding: 16px; font-weight: 600; border-b: 1px solid #e2e8f0; }
+        td { padding: 16px; border-bottom: 1px solid #f1f5f9; color: #475569; }
+        tr:hover { background-color: #f8fafc; }
+        .book-title { font-weight: bold; color: #0f172a; }
+
+        /* 상태 배지 디자인 */
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 100px; font-size: 12px; font-weight: bold; text-align: center; }
+        .badge-available { background-color: #dcfce7; color: #15803d; }
+        .badge-rented { background-color: #fee2e2; color: #b91c1c; }
+
+        /* 대여 버튼 디자인 */
+        .rent-btn { background-color: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; transition: 0.15s; }
+        .rent-btn:hover { background-color: #dbeafe; color: #1d4ed8; }
+        .disabled-btn { background-color: #f8fafc; color: #94a3b8; border: 1px solid #e2e8f0; padding: 6px 12px; border-radius: 6px; font-size: 13px; cursor: not-allowed; }
+.book-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+    gap:25px;
+}
+
+.book-card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.book-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.book-cover{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    background:#e2e8f0;
+}
+
+.book-content{
+    padding:15px;
+}
+
+.book-name{
+    font-size:18px;
+    font-weight:bold;
+    color:#0f172a;
+    margin-bottom:8px;
+}
+
+.book-author{
+    color:#64748b;
+    margin-bottom:10px;
+}
+
+.detail-btn{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    background:#0f172a;
+    color:white;
+    padding:10px;
+    border-radius:8px;
+    margin-top:10px;
+}    
+
+.logout-btn{
+    background:#ef4444;
+    color:white;
+    text-decoration:none;
+    padding:8px 16px;
+    border-radius:6px;
+    font-size:14px;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.logout-btn:hover{
+    background:#dc2626;
+}
+    </style>
+</head>
+<body>
+
+    <!-- 상단 바 -->
+    <div class="navbar">
+        <h1>📚 책마루 온라인 도서관</h1>
+        <div class="nav-right">
+    <span><strong><%= username %></strong>님 환영합니다</span>
+
+    <a href="/user/books/mypage" class="mypage-btn">
+        내 대여 현황
+    </a>
+
+    <a href="/logout" class="logout-btn">
+        로그아웃
+    </a>
+</div>
+    </div>
+
+    <!-- 메인 화면 -->
+    <div class="container">
+        <div class="header-section">
+            <div>
+                <h2>도서 검색 및 신청</h2>
+                <p>도서관에 보유 중인 고전 명작 리스트입니다.</p>
+            </div>
+            
+            <form action="/user/books" method="GET" class="search-form">
+                <input type="text" name="search" value="<%= search %>" placeholder="도서 제목 검색..." class="search-input">
+                <button type="submit" class="search-btn">검색</button>
+            </form>
+        </div>
+
+        <!-- 도서 목록 표 카드 -->
+       <div class="book-grid">
+
+<% books.forEach(book => { %>
+
+<div class="book-card">
+
+    <% if(book.image){ %>
+        <img src="<%= book.image %>" class="book-cover">
+    <% } else { %>
+        <img src="/images/default-book.jpg" class="book-cover">
+    <% } %>
+
+    <div class="book-content">
+
+        <div class="book-name">
+            <%= book.title %>
+        </div>
+
+        <div class="book-author">
+            <%= book.author %>
+        </div>
+
+        <% if(book.isAvailable){ %>
+            <span class="badge badge-available">
+                대여 가능
+            </span>
+        <% } else { %>
+            <span class="badge badge-rented">
+                대여 중
+            </span>
+        <% } %>
+
+        <a href="/book/<%= book._id %>"
+           class="detail-btn">
+           상세보기
+        </a>
+
+    </div>
+
+</div>
+
+<% }) %>
+
+</div>
+    </div>
+
+</body>
+</html>

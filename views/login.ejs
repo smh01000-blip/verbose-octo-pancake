@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>도서대여관리시스템 로그인</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'맑은 고딕';
+}
+
+body{
+    background:#f5f6fa;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:900px;
+    height:500px;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(0,0,0,0.1);
+    display:flex;
+}
+
+.left{
+    width:50%;
+    color:white;
+    padding:50px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    background-image:url('/images/book-library-with-open-textbook.jpg');
+}
+
+.left h1{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+.left p{
+    font-size:18px;
+    line-height:1.6;
+}
+
+.right{
+    width:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-box{
+    width:320px;
+}
+
+.login-box h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#5f7cff;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#4a67f0;
+}
+
+.links{
+    margin-top:20px;
+    text-align:center;
+}
+
+.links a{
+    text-decoration:none;
+    color:#666;
+    margin:0 10px;
+}
+
+.error-message{
+    color:#ef4444;
+    font-size:14px;
+    margin-top:8px;
+    margin-bottom:10px;
+    font-weight:600;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <h1>📚 책마루</h1>
+
+        <p>
+            지금 로그인하고<br>
+            최적의 도서 관리 환경을<br>
+            경험하세요.
+        </p>
+    </div>
+
+    <div class="right">
+
+        <div class="login-box">
+
+            <h2>로그인</h2>
+
+            <form action="/login" method="POST">
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="아이디">
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="비밀번호">
+<% if(typeof error !== 'undefined' && error){ %>
+
+<div class="error-message">
+    <%= error %>
+</div>
+
+<% } %>
+                <button type="submit">
+                    로그인
+                </button>
+
+            </form>
+
+            <div class="links">
+                <a href="/register">회원가입</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

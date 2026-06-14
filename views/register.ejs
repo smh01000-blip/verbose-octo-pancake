@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>회원가입</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'맑은 고딕';
+}
+
+body{
+    background:#f5f6fa;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:900px;
+    height:500px;
+    background:white;
+    display:flex;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(0,0,0,.1);
+}
+
+.left{
+    width:50%;
+    background:linear-gradient(
+        135deg,
+        #6a7bff,
+        #304ffe
+    );
+    color:white;
+    padding:50px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.left h1{
+    margin-bottom:20px;
+}
+
+.right{
+    width:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.register-box{
+    width:320px;
+}
+
+.register-box h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#5f7cff;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#4a67f0;
+}
+.left{
+    background-image:url('/images/book-library-with-open-textbook.jpg');
+    background-size:cover;
+    background-position:center;
+}
+.links1{
+    margin-top:20px;
+    text-align:center;
+}
+
+.links1 a{
+    text-decoration:none;
+    color:#666;
+    margin:0 10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <h1>📖 회원가입</h1>
+
+        <p>
+            도서관 회원이 되어<br>
+            다양한 서비스를 이용하세요.
+        </p>
+    </div>
+
+    <div class="right">
+
+        <div class="register-box">
+
+            <h2>회원가입</h2>
+
+            <form action="/register" method="POST">
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="아이디">
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="비밀번호">
+
+                <button type="submit">
+                    회원가입
+                </button>
+
+            </form>
+
+            <div class="links1">
+                <a href="/login">로그인</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
